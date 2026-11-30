@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SleepyPresentations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <aside id="nav">
+    <input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+    <ul id="list"></ul>
+  </aside>
+
+  <main id="body">
+    <!-- home -->
+    <section id="home" class="view">
+      <a id="wordmark" href="#/" aria-label="SleepyPresentations — new recording">
+        <span class="w1">Sleepy</span><span class="w2">Presentations</span>
+      </a>
+      <div id="controls">
+        <button id="rec" aria-label="Record"><span class="dot"></span></button>
+        <div id="timer" aria-live="polite"></div>
+        <div id="meter" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
+        <div id="opts">
+          <button id="upload-btn" class="opt">upload audio</button>
+          <span class="sep">·</span>
+          <button id="metro-toggle" class="opt" aria-pressed="false">metronome</button>
+          <span id="metro-bpm" hidden>
+            <button class="opt step" data-d="-5" aria-label="Slower">−</button><span id="bpm-val">90</span> bpm<button class="opt step" data-d="5" aria-label="Faster">+</button>
+          </span>
+        </div>
+        <input id="file" type="file" hidden
+               accept="audio/*,video/mp4,video/quicktime,.m4a,.mp3,.wav,.webm,.ogg,.opus,.flac,.aac,.aiff,.caf,.mov,.mp4">
+      </div>
+      <div id="drop-hint">Drop audio to upload</div>
+    </section>
+
+    <!-- a presentation -->
+    <section id="detail" class="view" hidden>
+      <a class="wordmark-sm" href="#/" aria-label="New recording">
+        <span class="w1">Sleepy</span><span class="w2">Presentations</span>
+      </a>
+      <header>
+        <h1 id="d-title"></h1>
+        <div id="d-date"></div>
+      </header>
+      <div id="d-stage"></div>
+      <video id="d-video" controls playsinline hidden></video>
+      <audio id="d-sync" preload="auto" hidden></audio>
+      <div id="d-actions" hidden></div>
+      <details id="d-more">
+        <summary>Recording &amp; transcript</summary>
+        <audio id="d-audio" controls preload="none"></audio>
+        <p id="d-transcript"></p>
+        <pre id="d-log"></pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

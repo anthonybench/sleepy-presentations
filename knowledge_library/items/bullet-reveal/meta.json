@@ -1,0 +1,24 @@
+{
+  "id": "bullet-reveal",
+  "title": "Synced bullet reveal",
+  "category": "text",
+  "tags": [
+    "list",
+    "bullets",
+    "points",
+    "agenda",
+    "sync"
+  ],
+  "summary": "Short bullet points appear one by one, each exactly when its phrase is spoken; earlier bullets dim.",
+  "when_to_use": "The speaker enumerates points (first/second/third, an agenda, a list of reasons).",
+  "functions": [
+    "bullet_list",
+    "reveal_bullets"
+  ],
+  "status": "seed",
+  "supersedes": [],
+  "source": "seed",
+  "created_at": "2026-11-18T00:00:00+00:00",
+  "use_count": 1,
+  "last_used_at": "2026-11-19T03:47:36+00:00"
+}

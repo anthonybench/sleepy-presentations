@@ -1,0 +1,32 @@
+{
+  "id": "pictogram-icons",
+  "title": "Minimal pictogram icons",
+  "category": "other",
+  "tags": [
+    "icon",
+    "pictogram",
+    "slides",
+    "deck",
+    "audio",
+    "waveform",
+    "speech",
+    "voice",
+    "video",
+    "play button",
+    "media"
+  ],
+  "summary": "Line-art stand-ins built from primitives: a grid of tiny slide cards that deal in, a pulsing audio waveform, and a 16:9 video frame with a play button.",
+  "when_to_use": "The speaker mentions a concrete artifact (slides/decks, talking/audio/podcast, a video) and a small picture says it faster than a word; no image assets needed.",
+  "functions": [
+    "slide_stack",
+    "waveform_icon",
+    "pulse_waveform",
+    "video_frame_icon"
+  ],
+  "status": "learned",
+  "supersedes": [],
+  "source": "20261118-193248-83ba",
+  "created_at": "2026-11-18T19:45:00+00:00",
+  "use_count": 2,
+  "last_used_at": "2026-11-19T03:47:36+00:00"
+}

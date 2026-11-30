@@ -1,0 +1,61 @@
+{
+ "duration": 5.48,
+ "words": [
+  {
+   "w": "first",
+   "start": 0.3,
+   "end": 0.6
+  },
+  {
+   "w": "we",
+   "start": 0.68,
+   "end": 0.98
+  },
+  {
+   "w": "record",
+   "start": 1.06,
+   "end": 1.36
+  },
+  {
+   "w": "then",
+   "start": 1.44,
+   "end": 1.74
+  },
+  {
+   "w": "we",
+   "start": 1.82,
+   "end": 2.12
+  },
+  {
+   "w": "transcribe",
+   "start": 2.2,
+   "end": 2.5
+  },
+  {
+   "w": "and",
+   "start": 2.58,
+   "end": 2.88
+  },
+  {
+   "w": "finally",
+   "start": 2.96,
+   "end": 3.26
+  },
+  {
+   "w": "we",
+   "start": 3.34,
+   "end": 3.64
+  },
+  {
+   "w": "animate",
+   "start": 3.72,
+   "end": 4.02
+  },
+  {
+   "w": "it",
+   "start": 4.1,
+   "end": 4.4
+  }
+ ],
+ "segments": []
+}

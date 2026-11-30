@@ -1,0 +1,51 @@
+{
+ "duration": 4.72,
+ "words": [
+  {
+   "w": "that",
+   "start": 0.3,
+   "end": 0.6
+  },
+  {
+   "w": "was",
+   "start": 0.68,
+   "end": 0.98
+  },
+  {
+   "w": "part",
+   "start": 1.06,
+   "end": 1.36
+  },
+  {
+   "w": "one",
+   "start": 1.44,
+   "end": 1.74
+  },
+  {
+   "w": "and",
+   "start": 1.82,
+   "end": 2.12
+  },
+  {
+   "w": "next",
+   "start": 2.2,
+   "end": 2.5
+  },
+  {
+   "w": "comes",
+   "start": 2.58,
+   "end": 2.88
+  },
+  {
+   "w": "part",
+   "start": 2.96,
+   "end": 3.26
+  },
+  {
+   "w": "two",
+   "start": 3.34,
+   "end": 3.64
+  }
+ ],
+ "segments": []
+}

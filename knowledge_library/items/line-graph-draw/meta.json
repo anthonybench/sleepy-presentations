@@ -1,0 +1,24 @@
+{
+  "id": "line-graph-draw",
+  "title": "Line graph draw",
+  "category": "chart",
+  "tags": [
+    "line",
+    "graph",
+    "trend",
+    "time series",
+    "growth",
+    "decline"
+  ],
+  "summary": "Minimal axes appear, then a line draws itself left to right with a dot riding its tip.",
+  "when_to_use": "The speaker describes a trend over time (rising, falling, a spike) with stated or clearly implied values.",
+  "functions": [
+    "line_graph",
+    "draw_line_graph"
+  ],
+  "status": "seed",
+  "supersedes": [],
+  "source": "seed",
+  "created_at": "2026-11-18T00:00:00+00:00",
+  "use_count": 0
+}

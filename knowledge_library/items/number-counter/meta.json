@@ -1,0 +1,35 @@
+{
+  "id": "number-counter",
+  "title": "Counting number",
+  "category": "data",
+  "tags": [
+    "number",
+    "counter",
+    "statistic",
+    "stat",
+    "percent",
+    "growth",
+    "ring",
+    "donut",
+    "progress",
+    "percentage",
+    "retention"
+  ],
+  "summary": "A large number counts up (or down) to its value with an optional caption beneath; ring variant fills an accent arc around the number to N%.",
+  "when_to_use": "The speaker says one striking statistic that deserves the whole screen; use the ring variant (percent_ring + percent_ring_count) when it is a percentage of a whole (retention, share, completion).",
+  "functions": [
+    "count_to",
+    "percent_ring",
+    "percent_ring_count"
+  ],
+  "changelog": [
+    "2026-11-18 (from 20261118-193248-83ba): count_to gained position=, scale= and caption_after= so stats can count inside a column/side position (e.g. before/after comparisons). Defaults unchanged.",
+    "2026-11-18 (from 20261118-194402-443c): added percent_ring() + percent_ring_count() ring variant (arc fills in lockstep with the centered counter, optional caption). Example now demos the ring; count_to unchanged."
+  ],
+  "status": "seed",
+  "supersedes": [],
+  "source": "seed",
+  "created_at": "2026-11-18T00:00:00+00:00",
+  "use_count": 2,
+  "last_used_at": "2026-11-19T03:47:36+00:00"
+}

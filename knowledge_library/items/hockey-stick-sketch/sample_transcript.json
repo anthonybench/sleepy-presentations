@@ -1,0 +1,18 @@
+{
+ "duration": 6.2,
+ "words": [
+  {"w": "our", "start": 0.3, "end": 0.6},
+  {"w": "growth", "start": 0.68, "end": 0.98},
+  {"w": "was", "start": 1.06, "end": 1.36},
+  {"w": "flat", "start": 1.44, "end": 1.74},
+  {"w": "for", "start": 1.82, "end": 2.12},
+  {"w": "a", "start": 2.2, "end": 2.5},
+  {"w": "while", "start": 2.58, "end": 2.88},
+  {"w": "and", "start": 2.96, "end": 3.26},
+  {"w": "then", "start": 3.34, "end": 3.64},
+  {"w": "it", "start": 3.72, "end": 4.02},
+  {"w": "took", "start": 4.1, "end": 4.4},
+  {"w": "off", "start": 4.48, "end": 4.78}
+ ],
+ "segments": []
+}

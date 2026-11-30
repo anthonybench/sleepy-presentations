@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.cache/
+data/presentations/*
+!data/presentations/.gitkeep
+knowledge_library/_quarantine/
+media/
+.DS_Store

@@ -1,0 +1,14 @@
+{
+  "id": "hockey-stick-sketch",
+  "title": "Hockey-stick sketch",
+  "category": "chart",
+  "tags": ["growth", "trend", "inflection", "hockey stick", "took off", "flat", "schematic", "qualitative", "curve", "sync"],
+  "summary": "Unlabeled schematic axes: a flat muted line draws, a dashed inflection marker drops in, then a green curve shoots steeply up with a flash at its tip.",
+  "when_to_use": "The speaker describes the shape of a trend without exact values ('flat for ages, then it suddenly took off'); use line-graph-draw instead when they state the numbers.",
+  "functions": ["hockey_stick", "draw_hockey_stick"],
+  "status": "learned",
+  "supersedes": [],
+  "source": "20261118-194402-443c",
+  "created_at": "2026-11-18T19:44:02+00:00",
+  "use_count": 1
+}

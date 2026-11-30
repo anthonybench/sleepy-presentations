@@ -1,0 +1,4 @@
+flask>=3.0
+manim>=0.19
+faster-whisper>=1.1
+claude-agent-sdk>=0.2

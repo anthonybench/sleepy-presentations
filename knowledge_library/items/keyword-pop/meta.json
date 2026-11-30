@@ -1,0 +1,23 @@
+{
+  "id": "keyword-pop",
+  "title": "Keyword pop with underline",
+  "category": "emphasis",
+  "tags": [
+    "emphasis",
+    "keyword",
+    "highlight",
+    "underline",
+    "punchline"
+  ],
+  "summary": "A single key phrase scales in from slightly large, then an accent underline sweeps under it.",
+  "when_to_use": "The speaker lands a key term, thesis, or punchline worth burning in.",
+  "functions": [
+    "keyword_pop"
+  ],
+  "status": "seed",
+  "supersedes": [],
+  "source": "seed",
+  "created_at": "2026-11-18T00:00:00+00:00",
+  "use_count": 2,
+  "last_used_at": "2026-11-19T03:47:36+00:00"
+}

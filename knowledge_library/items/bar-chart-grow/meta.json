@@ -1,0 +1,34 @@
+{
+  "id": "bar-chart-grow",
+  "title": "Growing bar chart",
+  "category": "chart",
+  "tags": [
+    "bar",
+    "chart",
+    "compare",
+    "numbers",
+    "data",
+    "values",
+    "reveal",
+    "sequential",
+    "one at a time",
+    "sync"
+  ],
+  "summary": "Bars grow up from a baseline (all together, or one at a time as each number is spoken with earlier bars dimming), value labels above, category labels below.",
+  "when_to_use": "The speaker compares a handful (2-7) of quantities they actually state; use show_chart_frame + reveal_bar when they state the values one by one.",
+  "functions": [
+    "bar_chart",
+    "grow_bars",
+    "show_chart_frame",
+    "reveal_bar"
+  ],
+  "changelog": [
+    "2026-11-18 (from 20261118-181647-776f): added show_chart_frame() and reveal_bar() to grow bars one at a time, each synced to its spoken number; earlier bars dim, and the punchline value can be emphasized/colored. Existing signatures unchanged."
+  ],
+  "status": "seed",
+  "supersedes": [],
+  "source": "seed",
+  "created_at": "2026-11-18T00:00:00+00:00",
+  "use_count": 2,
+  "last_used_at": "2026-11-19T03:47:36+00:00"
+}

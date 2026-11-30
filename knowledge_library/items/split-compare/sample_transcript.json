@@ -1,0 +1,12 @@
+{"duration": 5.2, "words": [
+  {"w": "Let's", "start": 0.2, "end": 0.4},
+  {"w": "compare.", "start": 0.45, "end": 0.9},
+  {"w": "Before,", "start": 1.2, "end": 1.6},
+  {"w": "four", "start": 1.7, "end": 1.95},
+  {"w": "hours.", "start": 2.0, "end": 2.4},
+  {"w": "After,", "start": 2.7, "end": 3.1},
+  {"w": "five", "start": 3.2, "end": 3.45},
+  {"w": "minutes.", "start": 3.5, "end": 3.9},
+  {"w": "Different", "start": 4.1, "end": 4.5},
+  {"w": "result.", "start": 4.55, "end": 4.95}
+], "segments": []}

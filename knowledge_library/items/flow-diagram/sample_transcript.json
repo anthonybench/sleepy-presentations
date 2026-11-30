@@ -1,0 +1,61 @@
+{
+ "duration": 5.48,
+ "words": [
+  {
+   "w": "you",
+   "start": 0.3,
+   "end": 0.6
+  },
+  {
+   "w": "record",
+   "start": 0.68,
+   "end": 0.98
+  },
+  {
+   "w": "we",
+   "start": 1.06,
+   "end": 1.36
+  },
+  {
+   "w": "transcribe",
+   "start": 1.44,
+   "end": 1.74
+  },
+  {
+   "w": "claude",
+   "start": 1.82,
+   "end": 2.12
+  },
+  {
+   "w": "will",
+   "start": 2.2,
+   "end": 2.5
+  },
+  {
+   "w": "direct",
+   "start": 2.58,
+   "end": 2.88
+  },
+  {
+   "w": "and",
+   "start": 2.96,
+   "end": 3.26
+  },
+  {
+   "w": "manim",
+   "start": 3.34,
+   "end": 3.64
+  },
+  {
+   "w": "will",
+   "start": 3.72,
+   "end": 4.02
+  },
+  {
+   "w": "render",
+   "start": 4.1,
+   "end": 4.4
+  }
+ ],
+ "segments": []
+}

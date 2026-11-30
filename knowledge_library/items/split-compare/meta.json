@@ -1,0 +1,14 @@
+{
+  "id": "split-compare",
+  "title": "Split-column comparison",
+  "category": "layout",
+  "tags": ["compare", "comparison", "before", "after", "versus", "vs", "two columns", "split", "contrast"],
+  "summary": "Two muted headers slide in with a thin vertical divider between them; the side being discussed lights up and enlarges while the other dims.",
+  "when_to_use": "The speaker contrasts two things side by side (before/after, old way/new way, us/them) and moves back and forth between them.",
+  "functions": ["split_columns", "show_split", "focus_column"],
+  "status": "learned",
+  "supersedes": [],
+  "source": "20261118-193248-83ba",
+  "created_at": "2026-11-18T19:45:00+00:00",
+  "use_count": 1
+}

@@ -1,0 +1,56 @@
+{
+ "duration": 5.1,
+ "words": [
+  {
+   "w": "about",
+   "start": 0.3,
+   "end": 0.6
+  },
+  {
+   "w": "eighty",
+   "start": 0.68,
+   "end": 0.98
+  },
+  {
+   "w": "seven",
+   "start": 1.06,
+   "end": 1.36
+  },
+  {
+   "w": "percent",
+   "start": 1.44,
+   "end": 1.74
+  },
+  {
+   "w": "of",
+   "start": 1.82,
+   "end": 2.12
+  },
+  {
+   "w": "slides",
+   "start": 2.2,
+   "end": 2.5
+  },
+  {
+   "w": "are",
+   "start": 2.58,
+   "end": 2.88
+  },
+  {
+   "w": "never",
+   "start": 2.96,
+   "end": 3.26
+  },
+  {
+   "w": "read",
+   "start": 3.34,
+   "end": 3.64
+  },
+  {
+   "w": "wow",
+   "start": 3.72,
+   "end": 4.02
+  }
+ ],
+ "segments": []
+}
