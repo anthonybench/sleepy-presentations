@@ -1,0 +1,28 @@
+# Keep the image small, and keep secrets and private material out of it.
+.git
+.github
+.venv
+.cache
+**/__pycache__
+**/.DS_Store
+_to_delete
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# runtime output
+data/presentations/*
+!data/presentations/.gitkeep
+knowledge_library/_quarantine
+media
+
+# Only the default and example brands are public. Customer brands (and their licensed fonts)
+# must never be baked into a published image: mount them at run time instead.
+brands/*
+!brands/default
+!brands/_example
+
+# README images
+docs/assets

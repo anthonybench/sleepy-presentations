@@ -15,3 +15,5 @@
   mechanism (pipeline stages, runtime API, library format, auth, API routes), update the matching doc.
 - Branding: name/logo/fonts/colours come from `brands/<brand>/brand.json` via `sleepy/brand.py`. Never hard-code
   colours or font names in `static/app.css`, templates, scenes or snippets: use CSS variables / runtime constants.
+- Docker: `Dockerfile` + `docker-compose.yml`; published by `.github/workflows/docker.yml`. `.dockerignore` must keep
+  excluding `.env` and every brand except `default/` and `_example/` (customer logos and licensed fonts).

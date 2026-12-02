@@ -1,0 +1,28 @@
+# docker compose up -d      → http://localhost:5050
+#
+# Settings come from .env (copy .env.example). In Docker, connect Claude with either
+#   SLEEPY_AUTH=api_key + ANTHROPIC_API_KEY=sk-ant-...            (pay per use)
+#   CLAUDE_CODE_OAUTH_TOKEN=...  from `claude setup-token`        (your Claude subscription)
+# See README.md → Docker.
+services:
+  sleepy:
+    image: anthonybench/sleepy-presentations:latest
+    build: .
+    ports:
+      - "5050:5050"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - data:/app/data                               # recordings, transcripts, videos
+      - library:/app/knowledge_library               # the knowledge library: it grows with every video
+      - claude:/home/app/.claude                     # Claude login, if you sign in inside the container
+      - models:/home/app/.cache/huggingface          # Whisper model (downloaded once)
+      - ./brands:/app/brands:ro                      # your brands, incl. git-ignored customer ones
+    restart: unless-stopped
+
+volumes:
+  data:
+  library:
+  claude:
+  models:

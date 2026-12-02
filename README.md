@@ -1,125 +1,194 @@
-# SleepyPresentations
+<p align="center">
+  <img src="brands/default/logo.png" alt="SleepyPresentations mascot: a sleepy kid in a nightcap at a laptop" width="150">
+</p>
 
-Talk into a microphone. Get back a Manim video whose visuals land in sync
-with what you said.
+<h1 align="center">SleepyPresentations</h1>
 
-One page, one button. Everything else is the knowledge layer getting smarter.
+<p align="center">
+  <b>Talk into a microphone. Get back an animated video whose visuals land exactly when you say them.</b><br>
+  One button. No slides. And it gets better every time you use it.
+</p>
 
-How it all works under the hood, for developers: [`docs/`](docs/README.md).
+<p align="center">
+  <a href="https://hub.docker.com/r/anthonybench/sleepy-presentations"><img alt="Docker pulls" src="https://img.shields.io/docker/pulls/anthonybench/sleepy-presentations?logo=docker&logoColor=white&color=2496ED"></a>
+  <a href="https://hub.docker.com/r/anthonybench/sleepy-presentations"><img alt="Image size" src="https://img.shields.io/docker/image-size/anthonybench/sleepy-presentations/latest?logo=docker&logoColor=white&label=image"></a>
+  <a href="https://github.com/anthonybench/sleepy-presentations/actions/workflows/docker.yml"><img alt="Docker build" src="https://github.com/anthonybench/sleepy-presentations/actions/workflows/docker.yml/badge.svg"></a>
+  <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white">
+  <img alt="Manim" src="https://img.shields.io/badge/animations-Manim-7aa2f7">
+  <img alt="Claude Agent SDK" src="https://img.shields.io/badge/agents-Claude%20Agent%20SDK-D97757">
+</p>
 
-```
- record ─▶ transcribe ─▶ direct ─▶ render ─▶ learn
- (browser)  (whisper,     (Claude    (manim +  (Claude harvests new
-            word times)   agent)     ffmpeg)    techniques into the library)
-```
+<p align="center">
+  <img src="docs/assets/demo.gif" alt="A rendered presentation: a clock and slide cards for 'how long per deck?', then bars for 4 hours, 2 hours and 5 minutes growing exactly as each number is spoken, with the spoken words highlighted underneath" width="720">
+  <br><sub>Real output. The caption shows what was said; every bar grows on its number.</sub>
+</p>
 
-## Setup (macOS)
+---
+
+## What it does
+
+You record a short talk in the browser (or upload audio). A few minutes later you have a
+[Manim](https://www.manim.community/) video, the animation engine behind 3Blue1Brown, made
+for *your* words:
+
+- **In sync with your voice.** Every word gets a timestamp, and every animation is anchored to
+  a spoken phrase. When you say "four hours", the four-hour bar grows.
+- **Shows, doesn't subtitle.** Numbers become charts and counters, lists become reveals, processes
+  become flows, comparisons become side-by-sides. It never invents data you didn't say.
+- **Learns as you use it.** Every technique it builds is saved to a **knowledge library** of
+  tested, reusable components. The next talk reuses it instead of inventing it again, so the
+  more you use it, the less it has to invent.
+- **Checks its own work.** The AI director renders preview frames and *looks at them* before
+  finishing. Nothing enters the library unless it renders.
+- **Wears your brand.** Name, logo, fonts, colours and a video footer come from one folder, so
+  you can dress it up for any organization.
+
+<p align="center">
+  <img src="docs/assets/how-it-works.svg" alt="Pipeline: Record, Transcribe (Whisper, a time per word), Direct (Claude writes the scene), Render (synced to your words), Learn (Claude keeps what's new). The knowledge library feeds Direct and is updated by Learn, only with techniques that render." width="860">
+</p>
+
+## Quick start (Docker)
 
 ```bash
-brew install ffmpeg pango pkg-config cairo      # manim's native deps
-python3 -m venv .venv            # Python 3.10+ && source .venv/bin/activate
-pip install -r requirements.txt
-
-cp .env.example .env  # choose how to reach Claude (see "Connecting to Claude")
-claude login          # once, if you use login mode and haven't signed in yet
-
-python app.py         # → http://localhost:5050
+docker run -d --name sleepy -p 5050:5050 \
+  -e SLEEPY_AUTH=api_key -e ANTHROPIC_API_KEY=sk-ant-... \
+  -v sleepy-data:/app/data \
+  -v sleepy-library:/app/knowledge_library \
+  -v sleepy-models:/home/app/.cache/huggingface \
+  anthonybench/sleepy-presentations
 ```
+
+Open **http://localhost:5050**, press the button, and talk. Try a script from
+[`test_monologues/`](test_monologues/) for your first run. The first recording downloads the
+speech model (~150 MB, kept in the `sleepy-models` volume).
+
+Or, from a clone of this repo:
+
+```bash
+cp .env.example .env        # pick how to connect to Claude (below)
+docker compose up -d        # builds the image, keeps data, library and models in volumes
+```
+
+The volumes matter: **`/app/knowledge_library` is the part that learns.** Keep it in a volume
+and it carries over between upgrades; without one, it resets with the container.
+
+> Recording needs microphone access, which browsers only grant on `localhost` or HTTPS. On a
+> remote server, put it behind HTTPS, or use **upload audio** instead.
 
 ### Connecting to Claude
 
-Set `SLEEPY_AUTH` in `.env` (git-ignored):
+The AI stages use the [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python).
+There are three ways to connect it:
 
-| Mode | Uses | Good for |
+| Use | Set | Notes |
 |---|---|---|
-| `login` (default) | whatever account Claude Code is signed into on this machine (`claude login`): your company's Claude login at work, your own Claude account at home | your own machine; no keys to manage |
-| `api_key` | `ANTHROPIC_API_KEY` from `.env`, billed per token via console.anthropic.com | machines with no Claude login, servers, sharing the tool with others |
+| **API key** | `SLEEPY_AUTH=api_key` · `ANTHROPIC_API_KEY=sk-ant-…` | Pay per use ([console.anthropic.com](https://console.anthropic.com)). The right choice for anything other people use. |
+| **Your Claude subscription, in Docker** | `CLAUDE_CODE_OAUTH_TOKEN=…` | Run `claude setup-token` on your own machine and paste the token. Personal use. |
+| **Your Claude subscription, running locally** | nothing (default `SLEEPY_AUTH=login`) | Uses whatever account `claude login` signed into, e.g. your company's Claude login at work. |
 
-In `login` mode, any `ANTHROPIC_API_KEY` in your shell is ignored. Claude Code would
-otherwise prefer the key over your login without telling you. The home page shows which
-account is connected, or what's wrong; click the status line to check again.
+The home page shows which account is connected, or exactly what's missing. In `login` mode, a
+stray `ANTHROPIC_API_KEY` in your shell is ignored rather than silently winning.
 
-The Inter font makes everything look right: `brew install --cask font-inter`.
+## Run it locally (macOS)
 
-The first recording downloads the Whisper model (~150 MB for `base.en`).
+```bash
+brew install ffmpeg pango pkg-config cairo librsvg   # Manim's native deps (+ SVG logos in footers)
+brew install --cask font-inter                       # the default video font
+python3 -m venv .venv && source .venv/bin/activate   # Python 3.10+
+pip install -r requirements.txt
+cp .env.example .env
+claude login                                         # if you use your Claude login
+python app.py                                        # → http://localhost:5050
+```
 
-## Using it
+<p align="center">
+  <img src="docs/assets/ui.png" alt="The app: a sidebar of past presentations, the SleepyPresentations wordmark and mascot, and one big record button" width="820">
+</p>
 
-- **Record** with the button, or **upload audio**: use the link under it, or drag a file onto the page. Anything ffmpeg can read works (m4a, mp3, wav, flac, even a .mov).
-- **Metronome**: a silent, visual 4-beat pulse to help you pace yourself while you talk. Toggle it and set the BPM under the record button. Beat one restarts when you hit record. The setting is remembered.
-- Each finished presentation has **stitch audio + video into one file**, plus separate video-only and audio-only downloads.
+**Using it:** record, or **upload audio** (anything ffmpeg reads: m4a, mp3, wav, even a .mov),
+or drag a file onto the page. A silent visual **metronome** helps you pace yourself. Finished
+videos play in sync with your audio in the page; **stitch** makes a single downloadable .mp4.
 
 ## How it works
 
-| Stage | What happens | Where |
-|---|---|---|
-| transcribe | `faster-whisper` → word-level timestamps | `sleepy/transcribe.py` |
-| direct | Claude agent reads the transcript + `knowledge_library/`, writes `plan.json` and `scene.py`, runs `python -m sleepy.render check`, renders preview frames and **looks at them**, fixes, repeats | `sleepy/prompts/direct.md` |
-| render | Manim renders `Presentation` to a silent `video.mp4`. Failures go back to the agent (2 repair passes). The page plays it in sync with your audio; **stitch** (button, or `python -m sleepy.render stitch <id>`) makes a combined `presentation.mp4` only when you ask | `sleepy/render.py` |
-| learn | A second agent compares the scene to the library and adds/generalizes items. Every new item must render on its own or it's quarantined | `sleepy/prompts/learn.md` |
+| Stage | What happens |
+|---|---|
+| **Transcribe** | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) runs locally and gives every word a start and end time. |
+| **Direct** | A Claude agent reads the transcript and the knowledge library, writes a beat plan and a Manim scene, renders preview frames, **looks at them**, and fixes what's wrong. |
+| **Render** | Manim renders the scene, timed to your words. Failures go back to the director for repair. |
+| **Learn** | A second agent compares the scene to the library: new techniques become components, variants generalize existing ones. The pipeline renders every change itself and quarantines or reverts anything broken. |
 
-### Sync
-
-Generated scenes subclass `SyncedScene` (`sleepy/runtime.py`). The audio is
-the clock:
+**The audio is the clock.** Scenes never hard-code seconds; they anchor to words:
 
 ```python
-self.play_at(self.t("thirty thousand"), GrowFromEdge(bar, DOWN))   # start when it's said
-self.play_until(self.t("next point"), FadeOut(old))                # end when it's said
-self.finish()                                                      # hold to the end of the audio
+class Presentation(SyncedScene):
+    def construct(self):
+        chart = bar_chart(["By hand", "Template", "Sleepy"], [240, 120, 5],
+                          value_texts=["4 hrs", "2 hrs", "5 min"])
+        show_chart_frame(self, chart, self.t("how long"))
+        reveal_bar(self, chart, 0, self.t("four hours"))      # grows as you say it
+        reveal_bar(self, chart, 1, self.t("two hours"))
+        reveal_bar(self, chart, 2, self.t("five minutes"), emphasize=True)
+        self.finish()                                         # hold until the audio ends
 ```
 
-`self.t(phrase)` looks the phrase up in the word-level transcript, so the
-agent anchors beats to *words*, never to hand-typed seconds.
-
-### Knowledge library
-
-```
-knowledge_library/
-  STYLE.md        house style (palette, type, rules)
-  INDEX.md        auto-generated catalogue — the agent's table of contents
-  items/<id>/
-    meta.json     id, category, tags, summary, when_to_use, functions, status, use_count…
-    snippet.py    reusable function(s) + `class Example` that renders standalone
-    sample_transcript.json   (optional) fake timings for Example
-```
-
-Generated scenes **copy** snippets rather than import them, so old
-presentations keep rendering after the library is refactored.
-
-### Library tooling
+**The knowledge library** (`knowledge_library/`) is plain files: one folder per technique,
+with a description the director reads, the code, and a standalone `Example` that must render.
+It starts with a handful of seeds (titles, bullet reveals, bar charts, counters, flows, wipes)
+and grows from there. Maintenance tools:
 
 ```bash
-python -m tools.library stats       # coverage by category, usage, never-used items
-python -m tools.library validate    # schema + snippet checks
-python -m tools.library dupes       # near-duplicate detection (text + Manim-construct fingerprints)
-python -m tools.library test        # render every Example — catches rot after a manim upgrade
-python -m tools.library review      # Claude writes a merge/generalize/gaps report to knowledge_library/reviews/
+python -m tools.library stats      # coverage, usage, never-used items
+python -m tools.library test       # render every component (catches rot after upgrades)
+python -m tools.library dupes      # near-duplicate detection
+python -m tools.library review     # Claude writes a merge / generalize / gaps report
 ```
 
-### Training the library
+## Make it yours: branding
 
-Start easy and ramp up: a 30-second talk with one statistic, then a list,
-then a process, then comparisons, then a full 5-minute talk. Each run that
-needs something new leaves it behind in `items/`. Run `dupes` / `review`
-every so often and consolidate.
+<p align="center">
+  <img src="docs/assets/branding.png" alt="The same app in two brands: the default dark SleepyPresentations look with the mascot, and a light 'Acme Analytics' example brand with its own logo, font and orange accent" width="820">
+</p>
 
-## Config (env vars, or `.env`)
+A brand is one folder: `brand.json` plus a logo and fonts. It sets the app's name, logo,
+favicon, fonts and colour theme, light or dark, **and the rendered videos**: their colours,
+font, and an optional footer with a logo, title and date, like a company slide deck.
 
-| Var | Default | |
+```bash
+SLEEPY_BRAND=acme    # brands/acme/, or a path. In Docker, mount it: -v ./acme:/app/brands/acme:ro
+```
+
+Start from [`brands/_example/`](brands/_example/). Full reference: [docs/branding.md](docs/branding.md).
+
+## Configuration
+
+Environment variables, or a `.env` file ([`.env.example`](.env.example)).
+
+| Variable | Default | |
 |---|---|---|
-| `SLEEPY_AUTH` | `login` | `login` or `api_key`. See "Connecting to Claude" |
-| `ANTHROPIC_API_KEY` | | only used when `SLEEPY_AUTH=api_key` |
-| `SLEEPY_BRAND` | `default` | brand folder for name, logo, fonts and colours. See [docs/branding.md](docs/branding.md) |
+| `SLEEPY_AUTH` | `login` | `login` or `api_key`, see [Connecting to Claude](#connecting-to-claude) |
+| `ANTHROPIC_API_KEY` | | used when `SLEEPY_AUTH=api_key` |
+| `CLAUDE_CODE_OAUTH_TOKEN` | | subscription token from `claude setup-token` (Docker) |
+| `SLEEPY_BRAND` | `default` | brand folder name or path |
 | `SLEEPY_WHISPER_MODEL` | `base.en` | `small.en` is more accurate, slower |
 | `SLEEPY_RENDER_QUALITY` | `m` | `l` 480p15 · `m` 720p30 · `h` 1080p60 · `k` 4K |
-| `SLEEPY_CLAUDE_MODEL` | your login's default | e.g. a specific Claude model id |
+| `SLEEPY_CLAUDE_MODEL` | account default | a specific Claude model id |
 | `SLEEPY_DIRECT_MAX_TURNS` / `SLEEPY_LEARN_MAX_TURNS` | 60 / 40 | agent budgets |
-| `PORT` | 5050 | |
+| `HOST` / `PORT` | `127.0.0.1` / `5050` | `0.0.0.0` in Docker |
 
-## Going to production later
+## Documentation
 
-Use `SLEEPY_AUTH=api_key`: a Claude subscription login is for your own use,
-and anything other people use should run on an API key. Beyond that you'd want a
-real job queue (RQ/Celery) instead of the in-process worker, a per-user data
-dir, and rendering in a sandbox since the agent writes and runs Python.
+How every mechanism works, written for humans: **[docs/](docs/README.md)**: the
+[pipeline](docs/pipeline.md), [sync](docs/scenes-and-sync.md), the
+[knowledge library](docs/knowledge-library.md), [agents & auth](docs/agents-and-auth.md),
+[branding](docs/branding.md), [operations](docs/operations.md), and
+[running without AI](docs/without-ai.md).
+
+## Notes for hosting it for others
+
+- Use an API key (`SLEEPY_AUTH=api_key`). A Claude subscription is for your own use.
+- The agents write and run Python to render scenes. The container is the sandbox: run it as
+  provided (non-root, nothing mounted read-write but the volumes).
+- It's one process with an in-process job queue and one shared library. That's fine for a
+  person or a small team. A multi-tenant service would want a real queue, per-user data, and
+  per-tenant brands.

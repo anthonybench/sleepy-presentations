@@ -137,4 +137,6 @@ if __name__ == "__main__":
     # Start the worker once (avoid the reloader's double-spawn).
     if not app.debug or os.environ.get("WERKZEUG_RUN_MAIN") == "true":
         pipeline.start_worker()
-    app.run(host="127.0.0.1", port=int(os.environ.get("PORT", 5050)), debug=False, threaded=True)
+    # HOST=0.0.0.0 in Docker; locally the server is only reachable from this machine.
+    app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 5050)),
+            debug=False, threaded=True)

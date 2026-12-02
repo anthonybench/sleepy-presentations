@@ -4,13 +4,16 @@ The agents run through the Claude Agent SDK, which drives the Claude Code CLI.
 The CLI decides which credentials to use, in this order:
 
     1. ANTHROPIC_API_KEY in the environment  (an API key, billed per token)
-    2. the account `claude login` signed into (a Claude subscription, personal or company)
+    2. CLAUDE_CODE_OAUTH_TOKEN in the environment (a subscription token from `claude setup-token`;
+       how a container uses a subscription)
+    3. the account `claude login` signed into (a Claude subscription, personal or company)
 
 That order is a trap: a stray ANTHROPIC_API_KEY in your shell silently wins over
 your login. So the mode is explicit (SLEEPY_AUTH in .env, see .env.example), and
 enforced here:
 
     login    remove any API key from this process so the CLI always uses your login
+             (or CLAUDE_CODE_OAUTH_TOKEN, if set)
     api_key  require ANTHROPIC_API_KEY and use it
 """
 from __future__ import annotations
@@ -36,10 +39,24 @@ def apply() -> None:
             os.environ.pop(k, None)
 
 
+def cli_path() -> str | None:
+    """The Claude Code CLI the Agent SDK will run: its bundled copy first, then `claude` on PATH."""
+    try:
+        from pathlib import Path
+
+        import claude_agent_sdk
+        p = Path(claude_agent_sdk.__file__).parent / "_bundled" / ("claude.exe" if os.name == "nt" else "claude")
+        if p.is_file():
+            return str(p)
+    except ImportError:
+        pass
+    return shutil.which("claude")
+
+
 def _cli_status() -> dict:
-    exe = shutil.which("claude")
+    exe = cli_path()
     if not exe:
-        return {"error": "The Claude Code CLI (`claude`) isn't installed or isn't on PATH."}
+        return {"error": "The Claude Code CLI wasn't found (reinstall claude-agent-sdk, or install `claude`)."}
     try:
         out = subprocess.run([exe, "auth", "status", "--json"], capture_output=True,
                              text=True, timeout=20)
@@ -63,7 +80,8 @@ def status(max_age: float = 60) -> dict:
         if s.get("error"):
             res["problem"] = s["error"]
         elif not s.get("loggedIn"):
-            res["problem"] = "Not signed in to Claude. Run `claude login` in a terminal."
+            res["problem"] = ("Not signed in to Claude. Run `claude login`, set CLAUDE_CODE_OAUTH_TOKEN "
+                              "(from `claude setup-token`), or use SLEEPY_AUTH=api_key.")
         elif AUTH_MODE == "api_key":
             key = os.environ["ANTHROPIC_API_KEY"]
             res.update(ok=True, label=f"API key …{key[-4:]}")

@@ -63,7 +63,9 @@ re-run a couple of `test_monologues/` and read the `log.txt` to see the effect.
 The Claude Code CLI looks for credentials in this order:
 
 1. `ANTHROPIC_API_KEY` in the environment (an API key, billed per token)
-2. the account `claude login` signed into on this machine (a Claude subscription:
+2. `CLAUDE_CODE_OAUTH_TOKEN` in the environment (a long-lived subscription token from
+   `claude setup-token`: how a Docker container uses a subscription)
+3. the account `claude login` signed into on this machine (a Claude subscription:
    personal, Team or Enterprise)
 
 Order 1-before-2 means a stray API key in your shell silently overrides your login.
@@ -74,7 +76,9 @@ Order 1-before-2 means a stray API key in your shell silently overrides your log
 | `login` (default) | `auth.apply()` **removes** `ANTHROPIC_API_KEY`/`ANTHROPIC_AUTH_TOKEN` from the process environment at startup, so the CLI always uses the login |
 | `api_key` | Requires `ANTHROPIC_API_KEY` (from the shell or `.env`) |
 
-- `auth.status()` runs `claude auth status --json` (cached for 60 s) and returns
+- `auth.cli_path()` finds the CLI the SDK will actually run: the copy bundled inside
+  `claude-agent-sdk` first, then `claude` on `PATH`.
+- `auth.status()` runs `<cli> auth status --json` (cached for 60 s) and returns
   `{ok, mode, label, problem}`. `GET /api/auth` exposes it, and the home page shows it.
 - `auth.require()` runs at the start of every `run_agent` and raises a readable
   `RuntimeError` ("Claude isn't connected: …") so a misconfigured machine fails fast.

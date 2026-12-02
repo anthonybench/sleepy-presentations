@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a8f98"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9ece6a"/>
+    </marker>
+    <linearGradient id="lib" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7aa2f7"/><stop offset="1" stop-color="#bb9af7"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="330" rx="16" fill="#0e0f13"/>
+
+  <!-- stages -->
+  <g font-size="15" fill="#e8e6e3" text-anchor="middle">
+    <rect x="24"  y="40" width="150" height="76" rx="12" fill="#13151b" stroke="#2a2e39"/>
+    <text x="99"  y="72" font-weight="600">Record</text>
+    <text x="99"  y="96" font-size="12" fill="#8a8f98">you talk</text>
+
+    <rect x="210" y="40" width="150" height="76" rx="12" fill="#13151b" stroke="#2a2e39"/>
+    <text x="285" y="72" font-weight="600">Transcribe</text>
+    <text x="285" y="96" font-size="12" fill="#8a8f98">Whisper · a time per word</text>
+
+    <rect x="396" y="40" width="150" height="76" rx="12" fill="#13151b" stroke="#7aa2f7"/>
+    <text x="471" y="72" font-weight="600">Direct</text>
+    <text x="471" y="96" font-size="12" fill="#8a8f98">Claude writes the scene</text>
+
+    <rect x="582" y="40" width="150" height="76" rx="12" fill="#13151b" stroke="#2a2e39"/>
+    <text x="657" y="72" font-weight="600">Render</text>
+    <text x="657" y="96" font-size="12" fill="#8a8f98">synced to your words</text>
+
+    <rect x="768" y="40" width="168" height="76" rx="12" fill="#13151b" stroke="#bb9af7"/>
+    <text x="852" y="72" font-weight="600">Learn</text>
+    <text x="852" y="96" font-size="12" fill="#8a8f98">Claude keeps what’s new</text>
+  </g>
+  <g stroke="#8a8f98" stroke-width="1.6" marker-end="url(#a)">
+    <line x1="176" y1="78" x2="206" y2="78"/>
+    <line x1="362" y1="78" x2="392" y2="78"/>
+    <line x1="548" y1="78" x2="578" y2="78"/>
+    <line x1="734" y1="78" x2="764" y2="78"/>
+  </g>
+
+  <!-- the library -->
+  <rect x="396" y="218" width="540" height="78" rx="14" fill="#13151b" stroke="url(#lib)" stroke-width="1.6"/>
+  <text x="666" y="250" font-size="15" font-weight="600" fill="#e8e6e3" text-anchor="middle">Knowledge library</text>
+  <text x="666" y="274" font-size="12" fill="#8a8f98" text-anchor="middle">reusable, tested Manim techniques: bar charts, counters, flows, comparisons…</text>
+
+  <path d="M471 214 L471 120" stroke="#7aa2f7" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <text x="484" y="172" font-size="12" fill="#7aa2f7">reuses what it knows</text>
+
+  <path d="M852 120 L852 214" stroke="#9ece6a" stroke-width="1.6" fill="none" marker-end="url(#g)"/>
+  <text x="840" y="160" font-size="12" fill="#9ece6a" text-anchor="end">adds new techniques,</text>
+  <text x="840" y="176" font-size="12" fill="#9ece6a" text-anchor="end">improves old ones</text>
+  <text x="840" y="192" font-size="12" fill="#9ece6a" text-anchor="end">(only if they render)</text>
+
+  <text x="24" y="246" font-size="13" fill="#e8e6e3" font-weight="600">Every video teaches it something.</text>
+  <text x="24" y="268" font-size="12" fill="#8a8f98">The more you use it, the less it invents</text>
+  <text x="24" y="286" font-size="12" fill="#8a8f98">and the better it gets.</text>
+</svg>

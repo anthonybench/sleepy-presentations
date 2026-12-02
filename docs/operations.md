@@ -30,6 +30,37 @@ Hugging Face cache.
   `.venv` and starts the server. Use it after pulling or editing code.
 - The worker starts with the server, and anything left unfinished is resumed.
 
+## Docker
+
+`Dockerfile` builds a two-stage image: compilers and `-dev` headers stay in the build stage,
+and the runtime stage has Python, ffmpeg, cairo/pango, librsvg, fontconfig and the Inter
+font. It runs as a non-root user `app` (uid 1000), listens on `0.0.0.0:5050`
+(`HOST`/`PORT`), and has a health check on `/`.
+
+| Volume | Holds | If you don't keep it |
+|---|---|---|
+| `/app/data` | recordings, transcripts, scenes, videos | presentations are lost with the container |
+| `/app/knowledge_library` | the library, which grows with use | the library resets to the seeds on every new container |
+| `/home/app/.claude` | Claude login, if you run `docker exec -it sleepy claude login` | you sign in again |
+| `/home/app/.cache/huggingface` | the Whisper model | it's downloaded again (~150 MB) |
+
+A **named** volume on `/app/knowledge_library` starts as a copy of the seed library baked
+into the image. After that, it's yours: upgrading the image doesn't overwrite it, so new seed
+items in a later release won't appear by themselves. Copy them in from the repo if you want them.
+
+`docker-compose.yml` also bind-mounts `./brands` read-only, so brands that aren't in the
+image (customer brands are excluded by `.dockerignore`) can be selected with `SLEEPY_BRAND`.
+
+Claude inside the container: `SLEEPY_AUTH=api_key` + `ANTHROPIC_API_KEY`, or a subscription
+token in `CLAUDE_CODE_OAUTH_TOKEN` (made with `claude setup-token` on your own machine). The
+Agent SDK's bundled CLI is linked as `claude` in the image, so `claude setup-token` and
+`claude login` also work through `docker exec`.
+
+Publishing: `.github/workflows/docker.yml` builds `linux/amd64` and `linux/arm64` images and
+pushes them to Docker Hub on pushes to `main` (`:latest`) and `v*` tags, then syncs
+`README.md` to the Docker Hub page with links made absolute. It needs the repository secrets
+`DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`.
+
 ## Configuration
 
 Set in the environment or in `.env` (environment wins). Defined in `sleepy/config.py`.
@@ -46,6 +77,7 @@ Set in the environment or in `.env` (environment wins). Defined in `sleepy/confi
 | `SLEEPY_BRAND` | `default` | brand folder name under `brands/`, or a path. See [branding.md](branding.md). |
 | `SLEEPY_FONT` | brand's video font | overrides the font for all scene text |
 | `SLEEPY_DATA_DIR` | `./data` | where presentations are stored |
+| `HOST` | `127.0.0.1` | interface to listen on (`0.0.0.0` in Docker) |
 | `PORT` | 5050 | web server port |
 
 ## Disk usage and cleanup
