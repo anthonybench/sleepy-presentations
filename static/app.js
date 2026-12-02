@@ -103,6 +103,7 @@ async function showDetail(id, fresh) {
     const notes = [];
     if (p.learned && p.learned.length) notes.push(`learned ${p.learned.map(esc).join(", ")}`);
     if (p.updated && p.updated.length) notes.push(`improved ${p.updated.map(esc).join(", ")}`);
+    if (p.rejected && p.rejected.length) notes.push(`rejected ${p.rejected.map(esc).join(", ")} (failed to render)`);
     stage.innerHTML = notes.length ? `<span class="learned">Library: ${notes.join(" · ")}</span>` : "";
     if ($("#d-video").hidden) setupPlayer(p);
     renderActions(p);
@@ -308,5 +309,19 @@ $("#rec").addEventListener("click", async () => {
   tick = setInterval(upd, 250);
 });
 
+// ---------------------------------------------------------------- auth ---
+async function loadAuth(fresh) {
+  const el = $("#auth");
+  try {
+    const a = await (await fetch("/api/auth" + (fresh ? "?fresh=1" : ""))).json();
+    el.classList.toggle("bad", !a.ok);
+    el.textContent = a.ok ? `Claude: ${a.label}` : a.problem;
+    el.title = a.ok ? `SLEEPY_AUTH=${a.mode} (set in .env)` : "Click to check again";
+    el.hidden = false;
+  } catch { el.hidden = true; }
+}
+$("#auth").addEventListener("click", () => loadAuth(true));
+
 // ---------------------------------------------------------------- boot ---
+loadAuth();
 loadList().then(route);

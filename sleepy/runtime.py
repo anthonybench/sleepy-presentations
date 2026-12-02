@@ -25,16 +25,22 @@ from manim import *  # noqa: F401,F403  (re-exported for generated scenes)
 from manim import Scene, config
 
 # ---------------------------------------------------------------- style ---
-# Keep in sync with knowledge_library/STYLE.md
-BG = "#0e0f13"
-FG = "#e8e6e3"
-MUTED = "#8a8f98"
-ACCENT = "#7aa2f7"
-ACCENT_2 = "#bb9af7"
-ACCENT_3 = "#9ece6a"
-WARN = "#e0af68"
-PALETTE = [ACCENT, ACCENT_2, ACCENT_3, WARN, "#f7768e", "#2ac3de"]
-FONT = os.environ.get("SLEEPY_FONT", "Inter")
+# Values come from the active brand's "video" section (brands/<brand>/brand.json,
+# see sleepy/brand.py). Token meanings are in knowledge_library/STYLE.md.
+from sleepy.brand import register_video_fonts as _register_video_fonts  # noqa: E402
+from sleepy.brand import video_theme as _video_theme  # noqa: E402
+
+_theme = _video_theme()
+_register_video_fonts()
+BG = _theme["bg"]
+FG = _theme["fg"]
+MUTED = _theme["muted"]
+ACCENT = _theme["accent"]
+ACCENT_2 = _theme["accent2"]
+ACCENT_3 = _theme["accent3"]
+WARN = _theme["warn"]
+PALETTE = list(_theme["palette"])
+FONT = os.environ.get("SLEEPY_FONT") or _theme["font"]
 
 config.background_color = BG
 

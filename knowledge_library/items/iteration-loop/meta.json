@@ -1,0 +1,14 @@
+{
+  "id": "iteration-loop",
+  "title": "Spinning iteration loop",
+  "category": "diagram",
+  "tags": ["iterate", "iteration", "cycle", "loop", "repeat", "optimize", "feedback", "arrows", "spin", "sync"],
+  "summary": "Two curved accent arrows chase each other round a circle and keep spinning, with optional words above and below that light up on their cue.",
+  "when_to_use": "The speaker talks about iterating, optimizing, repeating or a feedback cycle (build/measure, try/learn) without listing distinct sequential steps; use flow-diagram for a linear process instead.",
+  "functions": ["iteration_loop", "spin_loop"],
+  "status": "learned",
+  "supersedes": [],
+  "source": "20261201-155712-bff6",
+  "created_at": "2026-12-01T16:00:00+00:00",
+  "use_count": 1
+}

@@ -3,10 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SleepyPresentations</title>
+  <title>{{ brand.name }}</title>
+  {% if brand.favicon_url %}<link rel="icon" href="{{ brand.favicon_url }}">{% endif %}
+  {% if brand.google_fonts_url %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="{{ brand.google_fonts_url }}" rel="stylesheet">
+  {% endif %}
   <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <style>/* active brand: sleepy/brand.py */
+{{ brand.css|safe }}</style>
 </head>
 <body>
   <aside id="nav">
@@ -17,8 +22,9 @@
   <main id="body">
     <!-- home -->
     <section id="home" class="view">
-      <a id="wordmark" href="#/" aria-label="SleepyPresentations — new recording">
-        <span class="w1">Sleepy</span><span class="w2">Presentations</span>
+      <a id="wordmark-wrap" href="#/" aria-label="{{ brand.name }} — new recording">
+        {% if brand.logo_url %}<img class="logo" src="{{ brand.logo_url }}" alt="">{% endif %}
+        {% if brand.show_name %}<span id="wordmark">{% for part in brand.wordmark %}<span class="{{ 'w1' if loop.first and brand.italic_first else 'w2' }}">{{ part }}</span>{% endfor %}</span>{% endif %}
       </a>
       <div id="controls">
         <button id="rec" aria-label="Record"><span class="dot"></span></button>
@@ -35,13 +41,15 @@
         <input id="file" type="file" hidden
                accept="audio/*,video/mp4,video/quicktime,.m4a,.mp3,.wav,.webm,.ogg,.opus,.flac,.aac,.aiff,.caf,.mov,.mp4">
       </div>
+      <div id="auth" hidden></div>
       <div id="drop-hint">Drop audio to upload</div>
     </section>
 
     <!-- a presentation -->
     <section id="detail" class="view" hidden>
-      <a class="wordmark-sm" href="#/" aria-label="New recording">
-        <span class="w1">Sleepy</span><span class="w2">Presentations</span>
+      <a class="wordmark-sm-wrap" href="#/" aria-label="{{ brand.name }} — new recording">
+        {% if brand.logo_small_url %}<img class="logo" src="{{ brand.logo_small_url }}" alt="">{% endif %}
+        {% if brand.show_name %}<span class="wordmark-sm">{% for part in brand.wordmark %}<span class="{{ 'w1' if loop.first and brand.italic_first else 'w2' }}">{{ part }}</span>{% endfor %}</span>{% endif %}
       </a>
       <header>
         <h1 id="d-title"></h1>

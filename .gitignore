@@ -7,3 +7,9 @@ data/presentations/*
 knowledge_library/_quarantine/
 media/
 .DS_Store
+.env
+# Brands: only the default and the example are part of the product.
+# Customer brands live outside the repo, or here untracked.
+brands/*
+!brands/default/
+!brands/_example/

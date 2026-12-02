@@ -13,20 +13,30 @@
     "voice",
     "video",
     "play button",
-    "media"
+    "media",
+    "clock",
+    "time",
+    "duration",
+    "how long",
+    "hours"
   ],
-  "summary": "Line-art stand-ins built from primitives: a grid of tiny slide cards that deal in, a pulsing audio waveform, and a 16:9 video frame with a play button.",
-  "when_to_use": "The speaker mentions a concrete artifact (slides/decks, talking/audio/podcast, a video) and a small picture says it faster than a word; no image assets needed.",
+  "summary": "Line-art stand-ins built from primitives: a grid of tiny slide cards that deal in, a pulsing audio waveform, a 16:9 video frame with a play button, and a clock whose hand sweeps.",
+  "when_to_use": "The speaker mentions a concrete artifact (slides/decks, talking/audio/podcast, a video) or time/effort ('how long', 'hours'), and a small picture says it faster than a word; no image assets needed.",
   "functions": [
     "slide_stack",
     "waveform_icon",
     "pulse_waveform",
-    "video_frame_icon"
+    "video_frame_icon",
+    "clock_icon",
+    "sweep_clock"
+  ],
+  "changelog": [
+    "2026-11-30 (from 20261130-124312-24c5): added clock_icon() and sweep_clock() (hand rotates N turns, optionally stretched to end on a spoken word) for 'time passing / how long' moments."
   ],
   "status": "learned",
   "supersedes": [],
   "source": "20261118-193248-83ba",
   "created_at": "2026-11-18T19:45:00+00:00",
-  "use_count": 2,
-  "last_used_at": "2026-11-19T03:47:36+00:00"
+  "use_count": 3,
+  "last_used_at": "2026-11-30T20:44:48+00:00"
 }

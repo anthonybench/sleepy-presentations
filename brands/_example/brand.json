@@ -1,0 +1,47 @@
+{
+  "name": "Acme Analytics",
+  "logo": "logo.svg",
+  "show_name": true,
+  "scheme": "light",
+  "colors": {
+    "bg": "#f7f6f2",
+    "panel": "#efede6",
+    "fg": "#1d1f24",
+    "muted": "#6b6f78",
+    "accent": "#d9480f",
+    "accent2": "#1c7ed6",
+    "success": "#2b8a3e",
+    "danger": "#c92a2a"
+  },
+  "fonts": {
+    "display": {
+      "family": "Space Grotesk",
+      "fallback": "system-ui, sans-serif",
+      "weight": 500,
+      "google": "Space Grotesk:wght@500"
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "fallback": "system-ui, sans-serif",
+      "google": "IBM Plex Sans:wght@400;500"
+    }
+  },
+  "video": {
+    "bg": "#f7f6f2",
+    "fg": "#1d1f24",
+    "muted": "#6b6f78",
+    "accent": "#d9480f",
+    "accent2": "#1c7ed6",
+    "accent3": "#2b8a3e",
+    "warn": "#e67700",
+    "palette": [
+      "#d9480f",
+      "#1c7ed6",
+      "#2b8a3e",
+      "#e67700",
+      "#862e9c",
+      "#0b7285"
+    ],
+    "font": "Helvetica Neue"
+  }
+}

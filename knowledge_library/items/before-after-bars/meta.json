@@ -1,0 +1,14 @@
+{
+  "id": "before-after-bars",
+  "title": "Before/after shrinking bars",
+  "category": "chart",
+  "tags": ["before", "after", "drop", "reduction", "decrease", "cut", "from to", "compare", "bar", "horizontal", "counter", "improvement", "sync"],
+  "summary": "A muted 'before' bar grows at the old value, then an accent 'after' bar below shrinks (or grows) from the old length to the new one while its label counts to the new value.",
+  "when_to_use": "The speaker states a single change 'from X to Y' (tickets dropped from 1,200 to 400, response time fell from 9 hours to 45 minutes) and the size of the cut is the point; use bar-chart-grow for 3+ categories instead.",
+  "functions": ["shrink_compare"],
+  "status": "learned",
+  "supersedes": [],
+  "source": "20261201-162043-ed0a",
+  "created_at": "2026-12-01T16:30:00+00:00",
+  "use_count": 1
+}

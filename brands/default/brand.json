@@ -1,0 +1,53 @@
+{
+  "name": "SleepyPresentations",
+  "wordmark": [
+    "Sleepy",
+    "Presentations"
+  ],
+  "wordmark_italic_first": true,
+  "logo": "logo.png",
+  "logo_small": "favicon.png",
+  "favicon": "favicon.png",
+  "scheme": "dark",
+  "colors": {
+    "bg": "#0e0f13",
+    "panel": "#13151b",
+    "fg": "#e8e6e3",
+    "muted": "#7d828c",
+    "accent": "#7aa2f7",
+    "accent2": "#bb9af7",
+    "success": "#9ece6a",
+    "danger": "#f7768e"
+  },
+  "fonts": {
+    "display": {
+      "family": "Fraunces",
+      "fallback": "Georgia, serif",
+      "weight": 300,
+      "google": "Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300"
+    },
+    "body": {
+      "family": "Inter",
+      "fallback": "system-ui, sans-serif",
+      "google": "Inter:wght@400;500"
+    }
+  },
+  "video": {
+    "bg": "#0e0f13",
+    "fg": "#e8e6e3",
+    "muted": "#8a8f98",
+    "accent": "#7aa2f7",
+    "accent2": "#bb9af7",
+    "accent3": "#9ece6a",
+    "warn": "#e0af68",
+    "palette": [
+      "#7aa2f7",
+      "#bb9af7",
+      "#9ece6a",
+      "#e0af68",
+      "#f7768e",
+      "#2ac3de"
+    ],
+    "font": "Inter"
+  }
+}

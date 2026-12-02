@@ -9,7 +9,10 @@ from pathlib import Path
 
 from flask import Flask, abort, jsonify, render_template, request, send_from_directory
 
-from sleepy import pipeline, render, store
+from sleepy import auth, brand, pipeline, render, store
+
+auth.apply()
+brand.load()  # fail at startup, with a readable message, if the brand is misconfigured
 
 _stitch_lock = threading.Lock()
 
@@ -24,7 +27,7 @@ UPLOAD_EXTS = {"webm", "ogg", "oga", "opus", "m4a", "mp3", "wav", "flac", "aac",
                "caf", "mp4", "mov", "m4v", "mkv"}
 PUBLIC_FIELDS = ("id", "title", "summary", "status", "stage", "created_at", "error",
                  "transcript_text", "has_video", "has_silent_video", "has_stitched",
-                 "log_tail", "learned", "updated", "source", "original_name")
+                 "log_tail", "learned", "updated", "rejected", "source", "original_name")
 
 
 def _public(m: dict) -> dict:
@@ -33,7 +36,20 @@ def _public(m: dict) -> dict:
 
 @app.get("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html", brand=brand.web_context())
+
+
+@app.get("/brand/<path:name>")
+def brand_asset(name):
+    """The active brand's logo, favicon and font files."""
+    if name == "brand.json":
+        abort(404)
+    return send_from_directory(brand.load()["dir"], name)
+
+
+@app.get("/api/auth")
+def auth_status():
+    return jsonify(auth.status(max_age=0 if request.args.get("fresh") else 60))
 
 
 @app.get("/api/presentations")

@@ -49,6 +49,37 @@ def video_frame_icon(width: float = 2.4, color=FG, play_color=ACCENT_3):
     return VGroup(frame, play)
 
 
+def clock_icon(radius: float = 1.0, color=FG, hand_color=ACCENT) -> VGroup:
+    """Line-art clock: circle, 12 tick marks (quarter ticks longer), one hand pointing at 12.
+    Returns VGroup(face, ticks, hand, hub).
+    Reveal (~0.9s): scene.play(Create(c[0]), FadeIn(c[1]), FadeIn(c[2]), FadeIn(c[3]))
+    then say 'time passing' with sweep_clock()."""
+    face = Circle(radius=radius, color=color, stroke_width=3)
+    ticks = VGroup()
+    for k in range(12):
+        ang = PI / 2 - k * TAU / 12
+        d = np.array([np.cos(ang), np.sin(ang), 0])
+        L = 0.18 if k % 3 == 0 else 0.1
+        ticks.add(Line(d * (radius - L * radius), d * radius * 0.97,
+                       color=MUTED, stroke_width=2.5 if k % 3 == 0 else 1.5))
+    hand = Line(ORIGIN, UP * radius * 0.72, color=hand_color, stroke_width=5)
+    hub = Dot(ORIGIN, radius=0.06 * radius + 0.02, color=hand_color)
+    return VGroup(face, ticks, hand, hub)
+
+
+def sweep_clock(scene, clock: VGroup, turns: float = 1.0, run_time: float = 1.0,
+                rate_func=smooth, until: float | None = None):
+    """Rotate the clock hand clockwise by `turns` revolutions about the clock centre.
+    until: if given (e.g. self.t("make")), stretch the sweep to end exactly then
+           (SyncedScene.play_until; pair with rate_func=linear for a steady tick)."""
+    face, ticks, hand, hub = clock
+    anim = Rotate(hand, angle=-TAU * turns, about_point=face.get_center())
+    if until is not None:
+        scene.play_until(until, anim, rate_func=rate_func)
+    else:
+        scene.play(anim, run_time=run_time, rate_func=rate_func)
+
+
 class Example(Scene):
     def construct(self):
         slides = slide_stack(10).move_to(LEFT * 4)
@@ -64,4 +95,9 @@ class Example(Scene):
         self.play(Create(video[0]), run_time=0.5)
         self.play(GrowFromCenter(video[1]), run_time=0.3)
         self.play(Indicate(video[1], color=ACCENT_3, scale_factor=1.3), run_time=0.6)
-        self.wait(0.5)
+
+        self.play(FadeOut(VGroup(slides, wave, video)), run_time=0.3)
+        clock = clock_icon(radius=1.2)
+        self.play(Create(clock[0]), FadeIn(clock[1]), FadeIn(clock[2]), FadeIn(clock[3]), run_time=0.7)
+        sweep_clock(self, clock, turns=1.25, run_time=1.0)
+        self.wait(0.4)

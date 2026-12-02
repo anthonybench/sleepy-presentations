@@ -28,8 +28,18 @@ technique from it into the knowledge library, so the problem is never solved twi
 
 Create at most 3 new items per run. Quality over quantity.
 
+## Tools
+- Inspect files with Read, Glob and Grep.
+- Your **only** shell access is `python -m sleepy.render ...`, run as a plain
+  command: no `cd`, `&&`, `;`, pipes, or `python -c`. Any other shell command
+  is denied. A denial means *that command* isn't allowed. The shell still
+  works, so don't give up on verification.
+
 ## Verify
-For every item you created or edited: `python -m sleepy.render item <id>` must print OK.
+For every item you created or edited, run `python -m sleepy.render item <id>`
+and fix it until it prints OK. After you finish, the pipeline re-renders every
+item you touched. A new item that fails is quarantined, and an edited item that
+fails is reverted to its previous version, so an unverified change is wasted work.
 
 ## Rules
 - Only write inside `knowledge_library/items/`. Don't edit INDEX.md (it's regenerated).

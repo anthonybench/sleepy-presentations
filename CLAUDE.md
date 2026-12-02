@@ -11,3 +11,7 @@
 - Render output is a silent `video.mp4`; `presentation.mp4` (with audio) exists only after the user stitches.
   Older presentations may only have `presentation.mp4` — the UI handles both.
 - `data/` is runtime output and is git-ignored.
+- `docs/` is the human developer documentation for every core mechanism. When you change a
+  mechanism (pipeline stages, runtime API, library format, auth, API routes), update the matching doc.
+- Branding: name/logo/fonts/colours come from `brands/<brand>/brand.json` via `sleepy/brand.py`. Never hard-code
+  colours or font names in `static/app.css`, templates, scenes or snippets: use CSS variables / runtime constants.

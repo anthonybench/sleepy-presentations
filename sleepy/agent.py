@@ -1,11 +1,6 @@
 """Thin wrapper around the Claude Agent SDK.
 
-Auth: the SDK drives the Claude Code CLI, which uses whatever you're logged
-into (`claude login` → your Claude subscription). Nothing to configure.
-
-Production later: set ANTHROPIC_API_KEY in the environment and the very same
-code bills against the API instead. (Make sure it's *unset* for now, or it
-will take precedence over your subscription login.)
+Auth is chosen by SLEEPY_AUTH (login | api_key) in .env; see sleepy/auth.py.
 """
 from __future__ import annotations
 
@@ -16,7 +11,10 @@ from typing import Callable
 from claude_agent_sdk import (AssistantMessage, ClaudeAgentOptions, HookMatcher, ResultMessage,
                               TextBlock, ToolUseBlock, query)
 
+from . import auth
 from .config import CLAUDE_MODEL, ROOT
+
+auth.apply()
 
 
 def _write_guard(writable: list[Path]):
@@ -42,6 +40,7 @@ def run_agent(prompt: str, system_prompt: str, *, allowed_tools: list[str],
               max_turns: int, on_log: Callable[[str], None], writable: list[Path],
               cwd: Path = ROOT) -> ResultMessage | None:
     """Run one agentic task to completion, streaming a readable log."""
+    auth.require()
 
     options = ClaudeAgentOptions(
         hooks={"PreToolUse": [HookMatcher(matcher="Write|Edit|MultiEdit",

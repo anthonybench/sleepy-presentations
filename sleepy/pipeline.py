@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import json
 import queue
+import shutil
+import tempfile
 import threading
 import traceback
 from pathlib import Path
@@ -139,36 +141,93 @@ def _snapshot() -> dict:
             h = hashlib.sha1()
             for f in sorted(d.glob("*")):
                 if f.is_file():
+                    h.update(f.name.encode())
                     h.update(f.read_bytes())
             out[d.name] = h.hexdigest()
     return out
+
+
+def _changes(before: dict) -> tuple[list[str], list[str]]:
+    """(added, updated) item ids relative to a _snapshot()."""
+    after = _snapshot()
+    added = sorted(set(after) - set(before))
+    updated = sorted(i for i in before if i in after and after[i] != before[i])
+    return added, updated
+
+
+def _verify(ids: list[str], logf) -> dict[str, str]:
+    """Validate + render each item's Example. Returns {id: error} for the ones that fail."""
+    failures = {}
+    for iid in ids:
+        idir = KNOWLEDGE_ITEMS_DIR / iid
+        meta_p = idir / "meta.json"
+        try:
+            errs = knowledge.validate(json.loads(meta_p.read_text()), idir) \
+                if meta_p.exists() else ["no meta.json"]
+        except json.JSONDecodeError as e:
+            errs = [f"meta.json is not valid JSON: {e}"]
+        if errs:
+            failures[iid] = "validation: " + "; ".join(errs)
+            continue
+        ok, msg = render.item(iid)
+        if not ok:
+            failures[iid] = "render failed:\n" + msg[-1500:]
+    for iid in ids:
+        logf(f"verify {iid}: " + ("FAILED" if iid in failures else "ok"))
+    return failures
 
 
 def _learn(pid: str, logf) -> None:
     d = store.pdir(pid)
     system = (PROMPTS / "learn.md").read_text().format(
         pdir=str(d), pid=pid, schema=json.dumps(knowledge.SCHEMA, indent=2))
-    prompt = f"Harvest reusable techniques from presentation `{pid}`."
-    before = {p.name for p in KNOWLEDGE_ITEMS_DIR.iterdir()}
+    allowed = READ_TOOLS + ["Write", "Edit"] + RENDER_BASH
     snap = _snapshot()
-    res = run_agent(prompt, system, allowed_tools=READ_TOOLS + ["Write", "Edit"] + RENDER_BASH,
-                    max_turns=LEARN_MAX_TURNS, on_log=logf, writable=[KNOWLEDGE_ITEMS_DIR])
-    added = sorted({p.name for p in KNOWLEDGE_ITEMS_DIR.iterdir()} - before)
-    # Drop anything the librarian left broken so the library never rots.
-    for iid in added:
-        idir = KNOWLEDGE_ITEMS_DIR / iid
-        meta_p = idir / "meta.json"
-        errs = knowledge.validate(json.loads(meta_p.read_text()), idir) if meta_p.exists() else ["no meta.json"]
-        if errs:
-            logf(f"quarantining {iid}: {errs}")
-            q = KNOWLEDGE_ITEMS_DIR.parent / "_quarantine"
-            q.mkdir(exist_ok=True)
-            idir.rename(q / iid)
-    after = _snapshot()
-    updated = sorted(i for i in snap if i in after and after[i] != snap[i])
-    if updated:
-        logf(f"updated items: {updated}")
-    store.write_meta(pid, learned=[i for i in added if (KNOWLEDGE_ITEMS_DIR / i).exists()],
-                     updated=updated)
-    if res:
-        logf(f"librarian finished: {(res.result or '').strip()[:300]}")
+    # Full copy of the library so a broken edit to an existing item can be reverted.
+    tmp = Path(tempfile.mkdtemp(prefix="sleepy-library-"))
+    backup = tmp / "items"
+    shutil.copytree(KNOWLEDGE_ITEMS_DIR, backup, ignore=shutil.ignore_patterns("__pycache__"))
+    try:
+        res = run_agent(f"Harvest reusable techniques from presentation `{pid}`.", system,
+                        allowed_tools=allowed, max_turns=LEARN_MAX_TURNS, on_log=logf,
+                        writable=[KNOWLEDGE_ITEMS_DIR])
+        if res:
+            logf(f"librarian finished: {(res.result or '').strip()[:300]}")
+
+        # Never trust the librarian's own verification: render everything it touched.
+        added, updated = _changes(snap)
+        failures = _verify(added + updated, logf)
+        if failures:
+            report = "\n\n".join(f"### {i}\n```\n{e}\n```" for i, e in failures.items())
+            fix = (f"You just changed these knowledge items and they failed verification. "
+                   f"Fix them, then run `python -m sleepy.render item <id>` for each until it "
+                   f"prints OK. Items still failing afterwards will be thrown away (new items) "
+                   f"or reverted (edited items).\n\n{report}")
+            run_agent(fix, system, allowed_tools=allowed, max_turns=LEARN_MAX_TURNS // 2,
+                      on_log=logf, writable=[KNOWLEDGE_ITEMS_DIR])
+            added, updated = _changes(snap)  # the repair may touch other items too
+            failures = _verify(added + updated, logf)
+
+        # Drop anything still broken so the library never rots.
+        rejected = []
+        for iid, err in failures.items():
+            idir = KNOWLEDGE_ITEMS_DIR / iid
+            if iid in added:
+                q = KNOWLEDGE_ITEMS_DIR.parent / "_quarantine"
+                q.mkdir(exist_ok=True)
+                dest = q / iid
+                if dest.exists():
+                    dest = q / f"{iid}-{pid}"
+                shutil.rmtree(dest, ignore_errors=True)
+                idir.rename(dest)
+                logf(f"quarantined new item {iid} -> {dest}: {err[:300]}")
+            else:
+                shutil.rmtree(idir)
+                shutil.copytree(backup / iid, idir)
+                logf(f"reverted edit to {iid}: {err[:300]}")
+            rejected.append(iid)
+        store.write_meta(pid, learned=[i for i in added if i not in failures],
+                         updated=[i for i in updated if i not in failures],
+                         rejected=rejected)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)

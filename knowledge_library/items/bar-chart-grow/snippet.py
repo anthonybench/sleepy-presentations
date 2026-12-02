@@ -2,10 +2,15 @@ from sleepy.runtime import *
 
 
 def bar_chart(labels: list[str], values: list[float], height: float = 4.0, width: float = 8.0,
-              unit: str = "", colors=None) -> VGroup:
+              unit: str = "", colors=None, value_texts: list[str] | None = None,
+              cat_scale: float = 0.38) -> VGroup:
     """Build a minimal bar chart. Returns VGroup(baseline, bars, value_labels, cat_labels).
     Bars are built at full height (scale fixed up front); animate with grow_bars() (all at
-    once) or show_chart_frame() + reveal_bar() (one bar per spoken number)."""
+    once) or show_chart_frame() + reveal_bar() (one bar per spoken number).
+      value_texts: optional display string per bar; heights still come from `values`. Use for
+                   mixed units so the chart stays honest, e.g. values=[240, 120, 5] (minutes)
+                   with value_texts=["4 hrs", "2 hrs", "5 min"].
+      cat_scale:   text scale of the category labels (raise to ~0.48 for 2-3 short labels)."""
     colors = colors or PALETTE
     n, vmax = len(values), max(values) or 1
     slot = width / n
@@ -17,8 +22,10 @@ def bar_chart(labels: list[str], values: list[float], height: float = 4.0, width
                       stroke_width=0)
         b.move_to(base.get_left() + RIGHT * slot * (i + 0.5), aligned_edge=DOWN)
         bars.add(b)
-        vals.add(Text(f"{v:g}{unit}", font=FONT, color=FG).scale(0.4).next_to(b, UP, buff=0.12))
-        cats.add(Text(lab, font=FONT, color=MUTED).scale(0.38).next_to(b, DOWN, buff=0.2).set_y(base.get_y() - 0.3))
+        txt = value_texts[i] if value_texts else f"{v:g}{unit}"
+        vals.add(Text(txt, font=FONT, color=FG).scale(0.4).next_to(b, UP, buff=0.12))
+        cats.add(Text(lab, font=FONT, color=MUTED).scale(cat_scale).next_to(b, DOWN, buff=0.2)
+                 .set_y(base.get_y() - 0.3))
     return VGroup(base, bars, vals, cats).move_to(ORIGIN)
 
 

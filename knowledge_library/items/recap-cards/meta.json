@@ -1,0 +1,14 @@
+{
+  "id": "recap-cards",
+  "title": "Recap stat cards",
+  "category": "data",
+  "tags": ["recap", "summary", "wrap up", "stats", "cards", "row", "kpi", "arrow", "down", "up", "was", "results", "sync"],
+  "summary": "A row of 2-4 small framed cards (muted label, big value with an up/down arrow, muted 'was X' note) that drop in one by one on cue.",
+  "when_to_use": "The speaker recaps several numbers already covered ('down, down and under', 'so: faster, cheaper, bigger') and each card should land on its word; use number-counter for a single hero stat instead.",
+  "functions": ["recap_card", "drop_cards"],
+  "status": "learned",
+  "supersedes": [],
+  "source": "20261201-162043-ed0a",
+  "created_at": "2026-12-01T16:30:00+00:00",
+  "use_count": 1
+}

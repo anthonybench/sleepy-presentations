@@ -13,6 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from . import footer
 from .config import KNOWLEDGE_ITEMS_DIR, RENDER_QUALITY, ROOT
 from .store import pdir
 
@@ -73,6 +74,7 @@ def frames(pid: str, times: list[float]) -> tuple[bool, str]:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(t), "-i", str(video),
                         "-frames:v", "1", str(png)], check=False)
         if png.exists():
+            footer.apply_to_png(png, d)
             made.append(str(png))
     return True, "frames written:\n" + "\n".join(made)
 
@@ -86,13 +88,11 @@ def final(pid: str) -> tuple[bool, str]:
     video = _find_video(media, SCENE_CLASS)
     if not video:
         return False, "manim finished but no video was found"
-    # Silent video only. Audio is stitched in on demand (see stitch()).
+    # Silent video only (audio is stitched in on demand, see stitch()), plus the brand footer.
     out = d / "video.mp4"
-    cp = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-an",
-                         "-c:v", "copy", "-movflags", "+faststart", str(out)],
-                        capture_output=True, text=True)
-    if cp.returncode != 0:
-        return False, cp.stderr
+    ok, err = footer.apply_to_video(video, out, d)
+    if not ok:
+        return False, err
     (d / "presentation.mp4").unlink(missing_ok=True)  # a re-render invalidates any old stitch
     return True, str(out)
 

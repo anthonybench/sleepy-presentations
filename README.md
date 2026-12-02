@@ -5,6 +5,8 @@ with what you said.
 
 One page, one button. Everything else is the knowledge layer getting smarter.
 
+How it all works under the hood, for developers: [`docs/`](docs/README.md).
+
 ```
  record ─▶ transcribe ─▶ direct ─▶ render ─▶ learn
  (browser)  (whisper,     (Claude    (manim +  (Claude harvests new
@@ -18,12 +20,24 @@ brew install ffmpeg pango pkg-config cairo      # manim's native deps
 python3 -m venv .venv            # Python 3.10+ && source .venv/bin/activate
 pip install -r requirements.txt
 
-# Claude: uses your existing Claude Code login (your subscription).
-claude login          # once, if you haven't already
-unset ANTHROPIC_API_KEY   # otherwise it takes precedence over the login
+cp .env.example .env  # choose how to reach Claude (see "Connecting to Claude")
+claude login          # once, if you use login mode and haven't signed in yet
 
 python app.py         # → http://localhost:5050
 ```
+
+### Connecting to Claude
+
+Set `SLEEPY_AUTH` in `.env` (git-ignored):
+
+| Mode | Uses | Good for |
+|---|---|---|
+| `login` (default) | whatever account Claude Code is signed into on this machine (`claude login`): your company's Claude login at work, your own Claude account at home | your own machine; no keys to manage |
+| `api_key` | `ANTHROPIC_API_KEY` from `.env`, billed per token via console.anthropic.com | machines with no Claude login, servers, sharing the tool with others |
+
+In `login` mode, any `ANTHROPIC_API_KEY` in your shell is ignored. Claude Code would
+otherwise prefer the key over your login without telling you. The home page shows which
+account is connected, or what's wrong; click the status line to check again.
 
 The Inter font makes everything look right: `brew install --cask font-inter`.
 
@@ -90,10 +104,13 @@ then a process, then comparisons, then a full 5-minute talk. Each run that
 needs something new leaves it behind in `items/`. Run `dupes` / `review`
 every so often and consolidate.
 
-## Config (env vars)
+## Config (env vars, or `.env`)
 
 | Var | Default | |
 |---|---|---|
+| `SLEEPY_AUTH` | `login` | `login` or `api_key`. See "Connecting to Claude" |
+| `ANTHROPIC_API_KEY` | | only used when `SLEEPY_AUTH=api_key` |
+| `SLEEPY_BRAND` | `default` | brand folder for name, logo, fonts and colours. See [docs/branding.md](docs/branding.md) |
 | `SLEEPY_WHISPER_MODEL` | `base.en` | `small.en` is more accurate, slower |
 | `SLEEPY_RENDER_QUALITY` | `m` | `l` 480p15 · `m` 720p30 · `h` 1080p60 · `k` 4K |
 | `SLEEPY_CLAUDE_MODEL` | your login's default | e.g. a specific Claude model id |
@@ -102,7 +119,7 @@ every so often and consolidate.
 
 ## Going to production later
 
-The Claude Agent SDK reads `ANTHROPIC_API_KEY` if it's set — set it and the
-same code bills the API instead of your subscription. Beyond that you'd want a
+Use `SLEEPY_AUTH=api_key`: a Claude subscription login is for your own use,
+and anything other people use should run on an API key. Beyond that you'd want a
 real job queue (RQ/Celery) instead of the in-process worker, a per-user data
 dir, and rendering in a sandbox since the agent writes and runs Python.

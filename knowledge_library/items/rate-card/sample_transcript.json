@@ -1,0 +1,18 @@
+{
+ "duration": 5.6,
+ "words": [
+  {"w": "one", "start": 0.3, "end": 0.6},
+  {"w": "a", "start": 0.65, "end": 0.75},
+  {"w": "month", "start": 0.8, "end": 1.3},
+  {"w": "then", "start": 1.5, "end": 1.8},
+  {"w": "ten", "start": 1.9, "end": 2.2},
+  {"w": "a", "start": 2.25, "end": 2.35},
+  {"w": "week", "start": 2.4, "end": 2.9},
+  {"w": "now", "start": 3.1, "end": 3.4},
+  {"w": "a", "start": 3.45, "end": 3.55},
+  {"w": "hundred", "start": 3.6, "end": 4.0},
+  {"w": "a", "start": 4.05, "end": 4.15},
+  {"w": "day", "start": 4.2, "end": 4.7}
+ ],
+ "segments": []
+}
