@@ -6,7 +6,7 @@
 # See README.md → Docker.
 services:
   sleepy:
-    image: anthonybench/sleepy-presentations:latest
+    image: sleepyboy/sleepy-presentations:latest
     build: .
     ports:
       - "5050:5050"

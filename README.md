@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://hub.docker.com/r/anthonybench/sleepy-presentations"><img alt="Docker pulls" src="https://img.shields.io/docker/pulls/anthonybench/sleepy-presentations?logo=docker&logoColor=white&color=2496ED"></a>
-  <a href="https://hub.docker.com/r/anthonybench/sleepy-presentations"><img alt="Image size" src="https://img.shields.io/docker/image-size/anthonybench/sleepy-presentations/latest?logo=docker&logoColor=white&label=image"></a>
+  <a href="https://hub.docker.com/r/sleepyboy/sleepy-presentations"><img alt="Docker pulls" src="https://img.shields.io/docker/pulls/sleepyboy/sleepy-presentations?logo=docker&logoColor=white&color=2496ED"></a>
+  <a href="https://hub.docker.com/r/sleepyboy/sleepy-presentations"><img alt="Image size" src="https://img.shields.io/docker/image-size/sleepyboy/sleepy-presentations/latest?logo=docker&logoColor=white&label=image"></a>
   <a href="https://github.com/anthonybench/sleepy-presentations/actions/workflows/docker.yml"><img alt="Docker build" src="https://github.com/anthonybench/sleepy-presentations/actions/workflows/docker.yml/badge.svg"></a>
   <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white">
   <img alt="Manim" src="https://img.shields.io/badge/animations-Manim-7aa2f7">
@@ -55,7 +55,7 @@ docker run -d --name sleepy -p 5050:5050 \
   -v sleepy-data:/app/data \
   -v sleepy-library:/app/knowledge_library \
   -v sleepy-models:/home/app/.cache/huggingface \
-  anthonybench/sleepy-presentations
+  sleepyboy/sleepy-presentations
 ```
 
 Open **http://localhost:5050**, press the button, and talk. Try a script from

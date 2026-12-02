@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE: ${{ secrets.DOCKERHUB_USERNAME || 'anthonybench' }}/sleepy-presentations
+  IMAGE: ${{ secrets.DOCKERHUB_USERNAME || 'sleepyboy' }}/sleepy-presentations
 
 jobs:
   image:
